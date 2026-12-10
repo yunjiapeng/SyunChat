@@ -131,7 +131,7 @@ public class EditAccountActivity extends OmemoActivity
     private Jid jidToEdit;
     private boolean mInitMode = false;
     private Boolean mForceRegister = null;
-    private boolean mUsernameMode = false;
+    private boolean mUsernameMode = true;
     private boolean mShowOptions = false;
     private Account mAccount;
     private Set<OAuthManager.PendingAuthorization> processedPendingAuthorizations = new HashSet<>();
@@ -214,12 +214,7 @@ public class EditAccountActivity extends OmemoActivity
                                 binding.accountRegisterNew.isChecked()
                                         && !Config.DISALLOW_REGISTRATION_IN_UI;
                     }
-                    if (mUsernameMode && binding.accountJid.getText().toString().contains("@")) {
-                        binding.accountJidLayout.setError(getString(R.string.invalid_username));
-                        removeErrorsOnAllBut(binding.accountJidLayout);
-                        binding.accountJid.requestFocus();
-                        return;
-                    }
+                    // Allow both bare username (auto-appends domain) and full JID with '@'
 
                     XmppConnection connection =
                             mAccount == null ? null : mAccount.getXmppConnection();
@@ -293,16 +288,13 @@ public class EditAccountActivity extends OmemoActivity
                         return;
                     }
 
+                    final String rawInput = binding.accountJid.getText().toString().trim();
                     final Jid jid;
                     try {
-                        if (mUsernameMode) {
-                            jid =
-                                    Jid.of(
-                                            binding.accountJid.getText().toString(),
-                                            getUserModeDomain(),
-                                            null);
+                        if (mUsernameMode && !rawInput.contains("@")) {
+                            jid = Jid.of(rawInput, getUserModeDomain(), null);
                         } else {
-                            jid = Jid.ofUserInput(binding.accountJid.getText().toString());
+                            jid = Jid.ofUserInput(rawInput);
                             Resolver.checkDomain(jid);
                         }
                     } catch (final NullPointerException | IllegalArgumentException e) {
@@ -1094,8 +1086,7 @@ public class EditAccountActivity extends OmemoActivity
             }
         }
 
-        if (Config.MAGIC_CREATE_DOMAIN == null
-                && this.xmppConnectionService.getAccounts().size() == 0) {
+        if (this.xmppConnectionService.getAccounts().size() == 0) {
             this.binding.cancelButton.setEnabled(false);
         }
         if (mUsernameMode) {
@@ -1122,7 +1113,7 @@ public class EditAccountActivity extends OmemoActivity
         if (mAccount != null && mAccount.getJid().getDomain() != null) {
             return mAccount.getServer();
         } else {
-            return null;
+            return Config.MAGIC_CREATE_DOMAIN;
         }
     }
 

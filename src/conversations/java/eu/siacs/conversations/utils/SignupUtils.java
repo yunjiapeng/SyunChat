@@ -41,12 +41,8 @@ public class SignupUtils {
     }
 
     public static Intent getSignUpIntent(final Context context, final boolean toServerChooser) {
-        final Intent intent;
-        if (toServerChooser) {
-            intent = new Intent(context, PickServerActivity.class);
-        } else {
-            intent = new Intent(context, WelcomeActivity.class);
-        }
+        final Intent intent = new Intent(context, EditAccountActivity.class);
+        intent.putExtra("init", true);
         return intent;
     }
 
@@ -68,8 +64,6 @@ public class SignupUtils {
         } else if (state instanceof None) {
             if (Config.X509_VERIFICATION) {
                 intent = new Intent(context, ManageAccountActivity.class);
-            } else if (Config.MAGIC_CREATE_DOMAIN != null) {
-                intent = new Intent(context, WelcomeActivity.class);
             } else {
                 intent = new Intent(context, EditAccountActivity.class);
             }
