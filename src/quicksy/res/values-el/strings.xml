@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_notification_grace_period_summary">Το χρονικό διάστημα κατά το οποίο το Quicksy παραμένει σιωπηλό αφού εντοπίσει δραστηριότητα σε άλλη συσκευή</string>
+    <string name="pref_never_send_crash_summary">Στέλνοντας ίχνη στοίβας, βοηθάτε τη συνεχή ανάπτυξη του Quicksy</string>
+    <string name="pref_broadcast_last_activity_summary">Επιτρέψτε σε όλες τις επαφές σας να γνωρίζουν πότε χρησιμοποιείτε το Quicksy</string>
+    <string name="huawei_protected_apps_summary">Για να συνεχίσετε να λαμβάνετε ειδοποιήσεις, ακόμα και όταν η οθόνη είναι απενεργοποιημένη, πρέπει να προσθέσετε το Quicksy στη λίστα των προστατευμένων εφαρμογών.</string>
+    <string name="set_profile_picture">Φωτογραφία προφίλ στο Quicksy</string>
+    <string name="not_available_in_your_country">Το Quicksy δεν είναι διαθέσιμο στην χώρα σας.</string>
+    <string name="unable_to_verify_server_identity">Αδυναμία επαλήθευσης της ταυτότητας του διακομιστή.</string>
+    <string name="unknown_security_error">Άγνωστο σφάλμα ασφάλειας.</string>
+    <string name="timeout_while_connecting_to_server">Λήξη χρονικού ορίου κατά τη σύνδεση στον διακομιστή.</string>
+    <string name="use_physical_device">Παρακαλώ χρησιμοποιήστε μια φυσική συσκευή για να δημιουργήσετε τον λογαριασμό σας.</string>
+</resources>

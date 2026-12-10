@@ -1,0 +1,28 @@
+Një klient Jabber/XMPP i lirë dhe me burim të hapët për Android. I kollajtë për t’u përdorur, i qëndrueshëm, dashamirës ndaj baterisë. Me mbulim së brendshmi për figura, fjalosje në grup dhe tregim vendndodhjeje. Fshehtëzuar skaj-më-skaj, si parazgjedhje. Lidhet me krejt shërbyesit modernë Jabber, XMPP dhe Snikket.
+
+<b>Veçori</b>
+• Fshehtëzim skaj-më-skaj me OMEMO, ose OpenPGP
+• Dërgim dhe marrje figurash dhe llojesh të tjera kartelash
+• Thirrje të fshehtëzuara audio dhe video (DTLS-SRTP)
+• Pikasje e thelluar “machine-in-the-middle” përmes “channel binding”
+• Tregojuni vendndodhjen tuaj
+• Dërgoni mesazhe zanore
+• Reagime me emoxhi
+• Tregim, kur kontakti juaj ka lexuar mesazhin
+• UI intuitive që ndjek udhëzimet Android për hartim grafik (Material Design 3 me Ngjyra Dinamike)
+• Foto kontaktesh (avatarë) me qartësi të lartë
+• Njëkohësohet me klientë desktop (Gajim dhe Dino)
+• Fjalosje grupesh private dhe konferenca publike (me mbulim për faqerojtës)
+• Moderim mesazhesh për përgjegjës në konferenca publike
+• Integrim librash adresash
+• Llogari të shumta (të marrë të njësuar)
+• Dërgoni njoftime te aplikacione të tjerë të përputhshëm, bie fjala, Tusky, Ltt.rs, DAVx⁵ dhe Fennec, përmes UnifiedPush
+• Ndikim shumë i pakët në jetëgjatësinë e baterisë
+
+<i><b>Shënim:</b></i> Disa nga këto veçori lypin mbulim nga shërbyesit. Kaloni te hollësi llogarie dhe përzgjidhni 'Hollësi Shërbyesi' që nga menuja përsipër, që të shihni nëse shërbyesi juaj ka krejt zgjerimet e nevojshme.
+
+<b>Parime hartimi</b>
+• Qenia aq i bukur dhe i lehtë për përdorim sa mundet, pa sakrifikuar sigurinë ose privatësinë
+• Bazim në protokolle ekzistues, të mirënjohur
+• Mospasje nevojë për një Google Account, ose, posaçërisht Firebase Cloud Messaging (FCM)
+• Kërkim i sa më pak lejesh që të jetë e mundur

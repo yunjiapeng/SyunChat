@@ -1,0 +1,11 @@
+Versión 2.10.9
+* Pedir permiso Bluetooth en llamadas (opcional sin auriculares Bluetooth)
+* Arreglar error al llamar a Movim
+* Arreglar avatar erróneo en grupos
+* Pedir siempre omitir ahorro de batería
+* Marcar notificaciones de «x cuentas conectadas» como solo locales
+* Arreglar plugin de ubicación de Google Maps
+* Eliminada nota sobre tarifa del servidor
+* Guardar archivos en ruta de Android 11
+* Reconectar llamadas al cambiar de red
+* Mostrar JID del contacto y cuenta en llamadas entrantes

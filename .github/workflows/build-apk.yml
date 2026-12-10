@@ -1,0 +1,70 @@
+name: Build SyunChat APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.jks
+            PASS="${KEYSTORE_PASSWORD:-syunchat123456}"
+            ALIAS="${KEY_ALIAS:-syunchat}"
+          else
+            PASS="syunchat123456"
+            ALIAS="syunchat"
+            keytool -genkeypair -v \
+              -keystore release.jks \
+              -alias "$ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$PASS" -keypass "$PASS" \
+              -dname "CN=SyunChat, OU=Chat, O=Syun, L=CN, S=CN, C=CN"
+          fi
+          cat > signing.properties <<EOF
+          keystore=release.jks
+          keystore.password=$PASS
+          keystore.alias=$ALIAS
+          EOF
+
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+
+      - name: Build Conversations Free Release APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleConversationsFreeRelease --no-daemon
+
+      - name: List built APKs
+        run: ls -lh build/outputs/apk/conversationsFree/release/
+
+      - name: Upload APK Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SyunChat-APK
+          path: build/outputs/apk/conversationsFree/release/*.apk
+          if-no-files-found: error
